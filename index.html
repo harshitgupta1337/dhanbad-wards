@@ -79,13 +79,29 @@
     <section class="manual-lookup" aria-labelledby="manual-heading">
       <div>
         <p class="eyebrow">GPS के बिना / Without GPS</p>
-        <h2 id="manual-heading">वार्ड सूची से चुनें <span>Choose from the ward list</span></h2>
+        <h2 id="manual-heading">स्थान स्वयं दर्ज करें <span>Enter a location manually</span></h2>
       </div>
-      <div class="select-wrap">
-        <label for="ward-select">वार्ड नंबर या नाम / Ward number or name</label>
-        <select id="ward-select" disabled>
-          <option value="">वार्ड चुनें / Select a ward</option>
-        </select>
+      <div class="manual-options">
+        <form class="coordinate-form" id="coordinate-form">
+          <div class="coordinate-fields">
+            <label for="latitude-input">
+              अक्षांश / Latitude
+              <input id="latitude-input" name="latitude" type="number" min="-90" max="90" step="any" inputmode="decimal" placeholder="23.795100" required disabled>
+            </label>
+            <label for="longitude-input">
+              देशांतर / Longitude
+              <input id="longitude-input" name="longitude" type="number" min="-180" max="180" step="any" inputmode="decimal" placeholder="86.288500" required disabled>
+            </label>
+          </div>
+          <button class="coordinate-button" id="coordinate-button" type="submit" disabled>निर्देशांक से खोजें / Find by coordinates</button>
+        </form>
+        <div class="manual-divider"><span>या / OR</span></div>
+        <div class="select-wrap">
+          <label for="ward-select">वार्ड नंबर या नाम / Ward number or name</label>
+          <select id="ward-select" disabled>
+            <option value="">वार्ड चुनें / Select a ward</option>
+          </select>
+        </div>
       </div>
     </section>
   </main>

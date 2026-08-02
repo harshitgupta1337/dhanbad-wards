@@ -1,3 +1,5 @@
+masterplan/**/*.pdf
+
 # Virtual environments
 /venv/
 .venv/

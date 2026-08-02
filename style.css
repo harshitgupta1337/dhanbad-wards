@@ -37,11 +37,13 @@ body {
 }
 
 button,
+input,
 select {
   font: inherit;
 }
 
 button,
+input,
 select,
 a {
   -webkit-tap-highlight-color: transparent;
@@ -361,6 +363,28 @@ h2 {
   font-weight: 700;
 }
 
+.manual-options {
+  min-width: 0;
+}
+
+.coordinate-form {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.coordinate-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.coordinate-fields label {
+  min-width: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.coordinate-fields input,
 .select-wrap select {
   width: 100%;
   min-height: 48px;
@@ -369,6 +393,50 @@ h2 {
   border-radius: 4px;
   color: var(--ink);
   background: var(--white);
+}
+
+.coordinate-fields input {
+  display: block;
+  margin-top: 0.4rem;
+  padding: 0.65rem 0.7rem;
+}
+
+.coordinate-button {
+  min-height: 46px;
+  padding: 0.6rem 0.8rem;
+  border: 0;
+  border-radius: 4px;
+  color: var(--white);
+  background: var(--teal-dark);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.coordinate-button:hover:not(:disabled) {
+  background: var(--teal);
+}
+
+.coordinate-button:disabled {
+  cursor: wait;
+  opacity: 0.55;
+}
+
+.manual-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.9rem 0;
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.manual-divider::before,
+.manual-divider::after {
+  height: 1px;
+  background: var(--border);
+  content: "";
+  flex: 1;
 }
 
 @keyframes reveal {
@@ -399,6 +467,10 @@ h2 {
   }
 
   .details-list {
+    grid-template-columns: 1fr;
+  }
+
+  .coordinate-fields {
     grid-template-columns: 1fr;
   }
 }
