@@ -176,6 +176,8 @@ def main():
         title="Collection status",
         loc="lower left",
         framealpha=0.95,
+        fontsize=16,
+        title_fontsize=16, 
     )
     ax.set_title(
         "Door-to-Door Garbage Collection by Ward\n"
