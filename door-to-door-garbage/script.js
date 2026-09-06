@@ -13,7 +13,6 @@ const elements = {
   noDataCount: document.querySelector("#status-missing-count"),
   responseCount: document.querySelector("#response-count"),
   wardCoverage: document.querySelector("#ward-coverage"),
-  sourceDownload: document.querySelector("#source-download"),
   dataStatus: document.querySelector("#data-status"),
 };
 
@@ -45,8 +44,8 @@ function showStats(stats) {
   const wardsCovered = requireNumber(stats, "wards_covered");
   const totalWards = requireNumber(stats, "total_wards");
   const noDataCount = requireNumber(stats, "no_data_ward_count");
-  if (typeof stats.map_file !== "string" || typeof stats.source_csv !== "string") {
-    throw new Error("Invalid generated file names");
+  if (typeof stats.map_file !== "string") {
+    throw new Error("Invalid generated map file name");
   }
 
   elements.surveyDate.textContent = displayDate(stats.survey_snapshot);
@@ -61,7 +60,6 @@ function showStats(stats) {
   elements.wardMap.src = mapUrl;
   elements.mapLink.href = stats.map_file;
   elements.mapDownload.href = stats.map_file;
-  elements.sourceDownload.href = stats.source_csv;
   elements.dataStatus.textContent = `Showing ${responseCount} responses from ${wardsCovered} wards.`;
   elements.dataStatus.dataset.state = "ready";
 }

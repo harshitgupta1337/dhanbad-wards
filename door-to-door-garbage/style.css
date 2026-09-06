@@ -294,6 +294,38 @@ figcaption {
   font-weight: 700;
 }
 
+.report-ward {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  color: var(--surface);
+  background: var(--green);
+}
+
+.report-ward .eyebrow {
+  color: var(--yellow);
+}
+
+.report-ward p:last-child {
+  margin: 0.65rem 0 0;
+}
+
+.report-ward a {
+  flex: 0 0 auto;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--yellow);
+  color: var(--ink);
+  background: var(--yellow);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.report-ward a:hover {
+  background: var(--surface);
+}
+
 footer {
   display: flex;
   justify-content: space-between;
@@ -318,6 +350,11 @@ footer a {
   .snapshot,
   .method {
     grid-template-columns: 1fr;
+  }
+
+  .report-ward {
+    align-items: flex-start;
+    flex-direction: column;
   }
 
   .intro {
