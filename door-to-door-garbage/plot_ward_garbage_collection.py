@@ -1,5 +1,8 @@
 """Plot ward-wise door-to-door garbage collection status in Dhanbad."""
 
+import argparse
+import json
+from datetime import datetime, timezone
 from pathlib import Path
 
 import contextily as cx
@@ -11,8 +14,9 @@ from matplotlib.patches import Patch
 
 HERE = Path(__file__).parent
 WARD_FILE = HERE.parent / "wards.geojson"
-SURVEY_FILE = HERE / "google-form-responses-06Sep2026.csv"
+DEFAULT_SURVEY_FILE = HERE / "google-form-responses-06Sep2026.csv"
 OUTPUT_FILE = HERE / "ward-garbage-collection.png"
+STATS_FILE = HERE / "ward-garbage-collection-stats.json"
 
 STATUS_COLORS = {
     0: "#D73027",
@@ -40,9 +44,64 @@ def calculate_final_statuses(responses):
     )
 
 
+def parse_args():
+    parser = argparse.ArgumentParser(
+        description="Generate the ward collection map and webpage statistics."
+    )
+    parser.add_argument(
+        "responses_csv",
+        nargs="?",
+        type=Path,
+        default=DEFAULT_SURVEY_FILE,
+        help="Google Forms responses CSV (defaults to the current survey CSV)",
+    )
+    return parser.parse_args()
+
+
+def write_stats(responses, wards, final_statuses, survey_file):
+    timestamps = pd.to_datetime(
+        responses["Timestamp"], format="%m/%d/%Y %H:%M:%S", errors="coerce"
+    )
+    if timestamps.isna().all():
+        raise ValueError("Timestamp column contains no valid dates")
+
+    status_counts = final_statuses.value_counts().reindex(STATUS_COLORS, fill_value=0)
+    stats = {
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "survey_snapshot": timestamps.max().date().isoformat(),
+        "source_csv": survey_file.name,
+        "map_file": OUTPUT_FILE.name,
+        "response_count": int(len(responses)),
+        "wards_covered": int(len(final_statuses)),
+        "total_wards": int(len(wards)),
+        "status_ward_counts": {
+            str(status): int(count) for status, count in status_counts.items()
+        },
+        "no_data_ward_count": int(len(wards) - len(final_statuses)),
+        "final_status_by_ward": {
+            str(ward): int(status)
+            for ward, status in final_statuses.sort_index().items()
+        },
+    }
+    STATS_FILE.write_text(
+        json.dumps(stats, ensure_ascii=True, indent=2) + "\n", encoding="utf-8"
+    )
+    print(f"Saved webpage statistics to {STATS_FILE}")
+
+
 def main():
+    args = parse_args()
+    survey_file = args.responses_csv.resolve()
+    if not survey_file.is_file():
+        raise FileNotFoundError(f"Response CSV not found: {survey_file}")
+
     wards = gpd.read_file(WARD_FILE)
-    responses = pd.read_csv(SURVEY_FILE)
+    responses = pd.read_csv(survey_file)
+    required_columns = {"Timestamp", "Ward Number", "Collection Status"}
+    missing_columns = required_columns - set(responses.columns)
+    if missing_columns:
+        raise ValueError(f"Response CSV is missing columns: {sorted(missing_columns)}")
+
     responses["Ward Number"] = pd.to_numeric(
         responses["Ward Number"], errors="raise"
     ).astype(int)
@@ -130,6 +189,7 @@ def main():
     figure.savefig(OUTPUT_FILE, dpi=200, bbox_inches="tight", facecolor="white")
     plt.close(figure)
     print(f"Saved map to {OUTPUT_FILE}")
+    write_stats(responses, wards, final_statuses, survey_file)
 
 
 if __name__ == "__main__":

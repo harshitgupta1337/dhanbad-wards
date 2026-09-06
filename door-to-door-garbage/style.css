@@ -279,6 +279,21 @@ figcaption {
   font-weight: 700;
 }
 
+.data-status {
+  margin: -2.5rem 0 3rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.data-status[data-state="ready"] {
+  color: var(--green);
+}
+
+.data-status[data-state="error"] {
+  color: var(--red);
+  font-weight: 700;
+}
+
 footer {
   display: flex;
   justify-content: space-between;

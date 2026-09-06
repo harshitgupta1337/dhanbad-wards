@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=Noto+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -26,7 +27,7 @@
       </div>
       <dl class="survey-date">
         <dt>Survey snapshot</dt>
-        <dd>06 September 2026</dd>
+        <dd id="survey-date">Loading...</dd>
       </dl>
     </section>
 
@@ -36,11 +37,11 @@
           <p class="eyebrow">Current picture</p>
           <h2 id="map-title">Collection status by ward</h2>
         </div>
-        <a class="download-link" href="ward-garbage-collection.png" download>Download map</a>
+        <a class="download-link" id="map-download" href="ward-garbage-collection.png" download>Download map</a>
       </div>
       <figure>
-        <a href="ward-garbage-collection.png" aria-label="Open full-resolution ward map">
-          <img src="ward-garbage-collection.png" alt="Map of all 55 Dhanbad wards colored red for no garbage collection, yellow for irregular collection, blue for regular collection, and gray where no survey data is available.">
+        <a id="map-link" href="ward-garbage-collection.png" aria-label="Open full-resolution ward map">
+          <img id="ward-map" src="ward-garbage-collection.png" alt="Map of all Dhanbad wards colored red for no garbage collection, yellow for irregular collection, blue for regular collection, and gray where no survey data is available.">
         </a>
         <figcaption>Ward numbers are shown in bold. Gray wards have not yet received a survey response.</figcaption>
       </figure>
@@ -55,22 +56,22 @@
       <div class="status-grid">
         <article class="status status-none">
           <span aria-hidden="true"></span>
-          <strong>3</strong>
+          <strong id="status-none-count">--</strong>
           <p>No collection</p>
         </article>
         <article class="status status-irregular">
           <span aria-hidden="true"></span>
-          <strong>2</strong>
+          <strong id="status-irregular-count">--</strong>
           <p>Irregular</p>
         </article>
         <article class="status status-regular">
           <span aria-hidden="true"></span>
-          <strong>6</strong>
+          <strong id="status-regular-count">--</strong>
           <p>Regular</p>
         </article>
         <article class="status status-missing">
           <span aria-hidden="true"></span>
-          <strong>44</strong>
+          <strong id="status-missing-count">--</strong>
           <p>No data</p>
         </article>
       </div>
@@ -85,19 +86,20 @@
       <dl class="coverage">
         <div>
           <dt>Responses</dt>
-          <dd>12</dd>
+          <dd id="response-count">--</dd>
         </div>
         <div>
           <dt>Wards covered</dt>
-          <dd>11 of 55</dd>
+          <dd id="ward-coverage">--</dd>
         </div>
       </dl>
     </section>
+    <p class="data-status" id="data-status" role="status" aria-live="polite">Loading current survey statistics...</p>
   </main>
 
   <footer>
     <p>Source: crowd-sourced resident responses.</p>
-    <a href="google-form-responses-06Sep2026.csv" download>Download source CSV</a>
+    <a id="source-download" href="#" download>Download source CSV</a>
   </footer>
 </body>
 </html>
