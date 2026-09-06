@@ -326,6 +326,22 @@ figcaption {
   background: var(--surface);
 }
 
+.contact-councillor {
+  margin-top: 1px;
+  background: var(--blue);
+}
+
+.contact-councillor a {
+  border-color: var(--surface);
+  color: var(--blue);
+  background: var(--surface);
+}
+
+.contact-councillor a:hover {
+  color: var(--ink);
+  background: var(--yellow);
+}
+
 footer {
   display: flex;
   justify-content: space-between;
